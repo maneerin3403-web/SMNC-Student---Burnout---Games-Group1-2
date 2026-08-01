@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+<h1>🌿 Feel & Flow</h1>
+
+
+<h3>1. เช็กใจตอนนี้</h3>
+
+
+<button onclick="feel('สุข')">😊 สุข</button>
+<button onclick="feel('เศร้า')">😢 เศร้า</button>
+<button onclick="feel('โกรธ')">😡 โกรธ</button>
+<button onclick="feel('กังวล')">😰 กังวล</button>
+
+
+
+<h3>2. หายใจ 4-4-6</h3>
+
+<p id="timer">
+พร้อมฝึกหายใจ
+</p>
+
+
+<button onclick="breath()">
+เริ่ม 1 นาที
+</button>
+
+
+
+<h3>
+3. เขียนแล้วปล่อย
+</h3>
+
+<textarea placeholder=
+"ตอนนี้สิ่งที่ทำให้ฉันหนักใจที่สุดคือ...">
+</textarea>
+
+
+
+<h3>
+4. เลือกของขวัญให้ใจ
+</h3>
+
+
+<button onclick="gift()">
+สุ่มของขวัญ
+</button>
+
+<p id="gift"></p>
+
+
+
+<script>
+
+
+function feel(x){
+
+alert("ตอนนี้คุณรู้สึก : "+x);
+
+}
+
+
+
+function breath(){
+
+let count=60;
+
+let timer=document.getElementById("timer");
+
+
+let run=setInterval(()=>{
+
+timer.innerHTML=
+"ฝึกหายใจ "+count+" วินาที";
+
+
+count--;
+
+
+if(count<0){
+
+clearInterval(run);
+
+timer.innerHTML=
+"เสร็จแล้ว 💗";
+
+}
+
+
+},1000);
+
+
+}
+
+
+
+function gift(){
+
+let list=[
+"ดื่มน้ำ 1 แก้ว",
+"ยืดเส้น 2 นาที",
+"ฟังเพลงที่ชอบ",
+"เดินช้าๆ รอบห้อง",
+"มองท้องฟ้า 1 นาที",
+"เขียนสิ่งดีๆ ของวันนี้ 1 ข้อ"
+];
+
+
+document.getElementById("gift").innerHTML=
+list[Math.floor(Math.random()*list.length)];
+
+}
+
+
+</script>
+
+
+</body>
+</html>
